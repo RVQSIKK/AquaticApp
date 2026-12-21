@@ -22,8 +22,6 @@ verify the file.
 - **Mods:** search and install mods from the Modrinth API (files are verified by SHA-1),
   add local `.jar` files, enable, disable or delete them.
 - **Import:** bring mods and settings from Modrinth App profiles, any game folder, or `.mrpack` files.
-- **Accounts:** Microsoft sign-in (device code flow) and local offline accounts.
-  Several accounts can run at the same time.
 - **Skins for offline accounts:** client-side, using the CustomSkinLoader mod.
 - **Optional In-Game Account Switcher:** a third-party mod from Modrinth with its own sign-in,
   can be turned off in Settings.
