@@ -1,31 +1,36 @@
 # AquaticApp
 
-**AquaticApp** is a desktop launcher for **Minecraft: Java Edition** built with Electron, React, TypeScript, Tailwind CSS, and Vite. The project focuses on a responsive ocean-themed interface, structured instance management, and clean separation between UI and main-process authentication logic.
+AquaticApp is a desktop launcher for **Minecraft: Java Edition** (Windows). It manages game
+instances, mods and accounts in one place, with an ocean-themed interface.
 
-## Overview
+> **Unofficial project.** AquaticApp is not affiliated with, endorsed by, or approved by
+> Mojang, Microsoft, or Modrinth. Its interface is inspired by Modrinth App. Minecraft is a
+> trademark of Mojang Synergies AB.
 
-Modern Minecraft setups often involve multiple game versions, modloaders, and configuration profiles. AquaticApp is designed to keep those workflows organized in a single Windows desktop application while keeping authentication flows isolated in the Electron main process.
+## Download
 
-## Planned & Core Capabilities
+Get the latest installer from the **[Releases](../../releases)** page.
 
-- **Instance Management:** Create, organize, and launch isolated Minecraft: Java Edition profiles and game directories.
-- **Mod & Asset Organization:** Manage mods, resource packs, and per-instance settings without polluting the base installation.
-- **Microsoft Account Authentication:** Planned OAuth2 / public client sign-in flow using Microsoft Entra ID (Azure) application registration (`f0de7043-26ad-4279-93cf-4035008a222e`) to obtain Minecraft Services tokens for legitimate account holders.
-- **Diagnostics & Logs:** Surface launcher and game output logs to simplify troubleshooting for users.
+The installer is not code-signed, so Windows SmartScreen may show a warning.
+Click **More info -> Run anyway**. A SHA-256 checksum is published with every release so you can
+verify the file.
 
-## Architecture Notes
+## Features
 
-- **Renderer (`src/renderer` / React + TypeScript + Tailwind):** Views, instance cards, settings panels, and state presentation.
-- **Main Process (`src/main` / Electron):** IPC handlers, filesystem/instance orchestration, and authentication integration.
-- **Build Tooling:** Vite for fast frontend bundling and Electron packaging workflows.
+- **Instances:** create separate instances with their own game version, loader
+  (Vanilla, Fabric, Quilt, Forge, NeoForge), memory setting and icon or custom image.
+- **Mods:** search and install mods from the Modrinth API (files are verified by SHA-1),
+  add local `.jar` files, enable, disable or delete them.
+- **Import:** bring mods and settings from Modrinth App profiles, any game folder, or `.mrpack` files.
+- **Accounts:** Microsoft sign-in (device code flow) and local offline accounts.
+  Several accounts can run at the same time.
+- **Skins for offline accounts:** client-side, using the CustomSkinLoader mod.
+- **Optional In-Game Account Switcher:** a third-party mod from Modrinth with its own sign-in,
+  can be turned off in Settings.
+- **Logs and themes:** launcher and game output in one place, selectable colour themes.
 
-## Security & Compliance
+## Accounts and authentication
 
-- No client secrets are embedded in desktop builds (public client flow configuration).
-- Intended to follow Minecraft EULA and API Usage Guidelines; account authentication is scoped to official Microsoft sign-in once allowlisted.
-
-## Project Status & Roadmap
-
-- UI shell and core desktop structure are in active development.
-- Microsoft Services API allowlisting is pending review.
-- Future milestones include refined instance presets, automated integrity checks, and Windows installer packaging.
+- **Microsoft accounts:** sign-in uses the OAuth 2.0 device code flow with a public client
+  (application ID `f0de7043-26ad-4279-93cf-4035008a222e`). No client secret is stored in the app.
+  Access to the Minecraft Services API is
