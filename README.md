@@ -12,9 +12,7 @@ instances, mods and accounts in one place, with an ocean-themed interface.
 Get the latest installer from the **[Releases](../../releases)** page.
 
 The installer is not code-signed, so Windows SmartScreen may show a warning.
-Click **More info -> Run anyway**. A SHA-256 checksum is published with every release so you can
-verify the file.
-
+Click **More info -> Run anyway**.
 ## Features
 
 - **Instances:** create separate instances with their own game version, loader
